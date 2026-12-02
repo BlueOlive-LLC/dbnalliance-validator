@@ -22,7 +22,7 @@
 
   <ItemGroup Condition="'$(EnableApiDocs)' == 'true'">
     <!-- .NET 8: the OpenAPI document comes from Swashbuckle (built-in generation needs .NET 9+). -->
-    <PackageReference Include="Swashbuckle.AspNetCore.Swagger" Version="6.9.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore.Swagger" Version="10.3.1" />
     <PackageReference Include="Swashbuckle.AspNetCore.SwaggerGen" Version="6.9.0" />
     <!-- Scalar 2.x is the last line that supports net8.0; 3.x needs net10. -->
     <PackageReference Include="Scalar.AspNetCore" Version="2.21.0" />
