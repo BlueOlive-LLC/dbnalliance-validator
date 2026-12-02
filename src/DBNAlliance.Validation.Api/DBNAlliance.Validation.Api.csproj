@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <RootNamespace>DBNAlliance.Validation.Api</RootNamespace>
+    <AssemblyName>DBNAlliance.Validation.Api</AssemblyName>
+    <!-- XML comments feed the OpenAPI document (summaries and descriptions in Scalar). -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>false</IsPackable>
+
+    <!--
+      OpenAPI + Scalar API reference. On by default. Build with -p:EnableApiDocs=false where NuGet
+      is unreachable (the API then runs without /openapi and /scalar; everything else is the same).
+    -->
+    <EnableApiDocs Condition="'$(EnableApiDocs)' == ''">true</EnableApiDocs>
+    <DefineConstants Condition="'$(EnableApiDocs)' == 'true'">$(DefineConstants);API_DOCS</DefineConstants>
+
+    <!-- `dotnet publish /t:PublishContainer` builds an image without a Dockerfile. -->
+    <ContainerRepository>dbnalliance/validator</ContainerRepository>
+    <ContainerFamily>noble-chiseled</ContainerFamily>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(EnableApiDocs)' == 'true'">
+    <!-- .NET 8: the OpenAPI document comes from Swashbuckle (built-in generation needs .NET 9+). -->
+    <PackageReference Include="Swashbuckle.AspNetCore.Swagger" Version="6.9.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerGen" Version="6.9.0" />
+    <!-- Scalar 2.x is the last line that supports net8.0; 3.x needs net10. -->
+    <PackageReference Include="Scalar.AspNetCore" Version="2.21.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DBNAlliance.Validation\DBNAlliance.Validation.csproj" />
+  </ItemGroup>
+
+</Project>

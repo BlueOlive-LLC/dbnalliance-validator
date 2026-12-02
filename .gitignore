@@ -1,0 +1,9 @@
+bin/
+obj/
+publish/
+schemas/
+*.user
+.vs/
+.vscode/
+.idea/
+TestResults/

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>DBNAlliance.Validation.Cli</RootNamespace>
+    <AssemblyName>dbna-validate</AssemblyName>
+    <!-- Installable as a global .NET tool (see README). -->
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>dbna-validate</ToolCommandName>
+    <PackageId>DBNAlliance.Validation.Cli</PackageId>
+    <Description>Command-line validator for DBNAlliance documents. Exit code 0 when every file is valid, 1 when any is invalid, 2 on usage errors.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\DBNAlliance.Validation\DBNAlliance.Validation.csproj" />
+  </ItemGroup>
+
+</Project>

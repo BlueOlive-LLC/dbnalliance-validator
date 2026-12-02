@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>DBNAlliance.Validation</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsPackable>true</IsPackable>
+    <PackageId>DBNAlliance.Validation</PackageId>
+    <Description>Validates DBNAlliance documents (UBL 2.3 invoices and credit notes, XHE envelopes, ISO 20022 remittance advice) against the official DBNAlliance Schematron rules, with optional XSD validation. Runs the published .sch files directly on .NET.</Description>
+    <PackageTags>dbnalliance;e-invoicing;ubl;xhe;schematron;validation</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Official DBNAlliance rule files, embedded so the validator works with no setup.
+         See Rules/SOURCE.json for the exact commit they were copied from. -->
+    <EmbeddedResource Include="Rules\*.sch" LogicalName="Rules/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Rules\SOURCE.json" LogicalName="Rules/SOURCE.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="DBNAlliance.Validation.Tests" />
+  </ItemGroup>
+
+</Project>

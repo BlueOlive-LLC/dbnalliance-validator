@@ -1,0 +1,8 @@
+**/bin/
+**/obj/
+publish/
+schemas/
+.git/
+.github/
+tests/
+tools/

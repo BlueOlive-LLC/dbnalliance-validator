@@ -1,0 +1,14 @@
+DBNAlliance Document Validator
+Copyright 2026 Blue Olive LLC and contributors
+
+This product is licensed under the Apache License, Version 2.0.
+
+This product includes the DBNAlliance Schematron business rules
+(src/DBNAlliance.Validation/Rules/*.sch), the work product of the
+Digital Business Networks Alliance, Inc., from
+https://github.com/dbnalliance/published-documents, republished unmodified
+with attribution. Their inclusion does not imply that DBNAlliance sponsors,
+endorses or recommends this software.
+
+The test document TestData/DBNA000005UBLInvoice.xml is the sample invoice
+from the same DBNAlliance repository.

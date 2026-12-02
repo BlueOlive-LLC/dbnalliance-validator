@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Weekly: catch changes in the published DBNAlliance rules early.
+    - cron: "17 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          # .NET 8 runtime for the app and tests; the .NET 10 SDK only to read the .slnx solution file.
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Build (with OpenAPI and Scalar)
+        run: dotnet build DBNAlliance.Validator.slnx -c Release
+
+      - name: Test
+        run: dotnet run --project tests/DBNAlliance.Validation.Tests -c Release --no-build
+
+      - name: API smoke test
+        run: |
+          dotnet publish src/DBNAlliance.Validation.Api -c Release -o publish --no-build
+          (cd publish && ASPNETCORE_URLS=http://127.0.0.1:5090 dotnet DBNAlliance.Validation.Api.dll &)
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:5090/health/ready && break; sleep 1; done
+          curl -sf http://127.0.0.1:5090/openapi/v1.json -o openapi.json
+          curl -sf http://127.0.0.1:5090/scalar -o /dev/null
+          result=$(curl -sf -H "Content-Type: application/xml" \
+            --data-binary @tests/DBNAlliance.Validation.Tests/TestData/DBNA000005UBLInvoice.xml \
+            -D - -o /dev/null http://127.0.0.1:5090/api/v1/validate | grep -i "x-dbna-validation" | tr -d '\r')
+          echo "$result"
+          echo "$result" | grep -qi ": valid$"
+
+      - name: Upload OpenAPI document
+        uses: actions/upload-artifact@v4
+        with:
+          name: openapi
+          path: openapi.json
+
+  rules-drift:
+    # Warns (does not fail) when DBNAlliance has published rules newer than the embedded copy.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare embedded rules with published-documents
+        run: |
+          pinned=$(python3 -c "import json;print(json.load(open('src/DBNAlliance.Validation/Rules/SOURCE.json'))['commit'])")
+          latest=$(git ls-remote https://github.com/dbnalliance/published-documents HEAD | cut -f1)
+          echo "Embedded rules: $pinned"
+          echo "Published HEAD: $latest"
+          if [ "$pinned" != "$latest" ]; then
+            echo "::warning::DBNAlliance published-documents has changed since the embedded rules were copied. Run scripts/sync-rules.sh and the tests."
+          fi

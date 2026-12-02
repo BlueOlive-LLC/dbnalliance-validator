@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DBNAlliance Document Validator</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header>
+    <h1>DBNAlliance Document Validator</h1>
+    <p>Check a document against the official DBNAlliance rules. Supports UBL 2.3 invoices and credit notes, XHE envelopes (including their payload) and ISO 20022 remittance advice.</p>
+  </header>
+
+  <main>
+    <form id="form">
+      <label class="drop" id="drop" for="file">
+        <input type="file" id="file" name="file" accept=".xml,application/xml,text/xml">
+        <span id="drop-text">Drop an XML file here, or click to choose one</span>
+      </label>
+
+      <details>
+        <summary>Or paste XML</summary>
+        <textarea id="xml" rows="10" spellcheck="false" placeholder="&lt;Invoice xmlns=&quot;urn:oasis:names:specification:ubl:schema:xsd:Invoice-2&quot; ..."></textarea>
+      </details>
+
+      <div class="row">
+        <label for="profile">Document type</label>
+        <select id="profile">
+          <option value="">Detect automatically</option>
+        </select>
+        <button type="submit" id="submit">Validate</button>
+      </div>
+    </form>
+
+    <section id="result" hidden>
+      <div id="verdict" class="verdict"></div>
+      <dl id="facts" class="facts"></dl>
+      <h2>Checks</h2>
+      <ul id="checks" class="checks"></ul>
+      <h2 id="findings-title">Findings</h2>
+      <table id="findings">
+        <thead><tr><th>Severity</th><th>Message</th><th>Where</th><th>Rule</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div id="payloads"></div>
+      <p class="links"><a id="download" href="#">Download JSON report</a></p>
+    </section>
+
+    <p id="error" class="error" hidden></p>
+  </main>
+
+  <footer>
+    <p>Rules: <a href="https://github.com/dbnalliance/published-documents">DBNAlliance published documents</a> <span id="commit"></span>
+      · <a href="/scalar">API reference</a> · <a href="/api/v1/profiles">Supported profiles</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

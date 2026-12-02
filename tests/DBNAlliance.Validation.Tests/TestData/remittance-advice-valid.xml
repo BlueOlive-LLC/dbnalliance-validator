@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:remt.001.001.05">
+  <RmtAdvc>
+    <GrpHdr>
+      <MsgId>RA-2026-0001</MsgId>
+      <CreDtTm>2026-12-01T10:00:00</CreDtTm>
+      <InitgPty>
+        <Id><OrgId><Othr><Id>US:EIN::301343345</Id><SchmeNm><Prtry>exchange framework</Prtry></SchmeNm></Othr></OrgId></Id>
+      </InitgPty>
+      <MsgRcpt>
+        <Id><OrgId><Othr><Id>DUNS::028916588</Id><SchmeNm><Prtry>exchange framework</Prtry></SchmeNm></Othr></OrgId></Id>
+      </MsgRcpt>
+    </GrpHdr>
+    <RmtInf>
+      <RmtId>R-1</RmtId>
+      <Strd>
+        <RfrdDocInf>
+          <Tp><CdOrPrtry><Cd>CINV</Cd></CdOrPrtry></Tp>
+          <Nb>DBNA000005</Nb>
+          <RltdDt>2022-07-25</RltdDt>
+        </RfrdDocInf>
+        <RfrdDocAmt><RmtdAmt Ccy="USD">32809.85</RmtdAmt></RfrdDocAmt>
+      </Strd>
+      <OrgnlPmtInf>
+        <ReqdExctnDt><Dt>2026-12-01</Dt></ReqdExctnDt>
+        <Amt><InstdAmt Ccy="USD">32809.85</InstdAmt></Amt>
+        <Dbtr><Nm>Test BPC</Nm><PstlAdr><Ctry>US</Ctry></PstlAdr></Dbtr>
+        <Cdtr><Nm>OFS Portal LLC</Nm></Cdtr>
+      </OrgnlPmtInf>
+    </RmtInf>
+  </RmtAdvc>
+</Document>
