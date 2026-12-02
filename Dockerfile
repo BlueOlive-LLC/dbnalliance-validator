@@ -6,7 +6,7 @@ COPY src/ src/
 RUN dotnet publish src/DBNAlliance.Validation.Api -c Release -o /app --nologo
 
 # Run: chiseled image, no shell or package manager, runs as a non-root user.
-FROM mcr.microsoft.com/dotnet/aspnet:8.0-noble-chiseled
+FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled
 WORKDIR /app
 COPY --from=build /app .
 ENV ASPNETCORE_HTTP_PORTS=8080
