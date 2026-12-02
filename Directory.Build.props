@@ -16,6 +16,6 @@
     <Company>Blue Olive LLC</Company>
     <Copyright>Copyright 2026 Blue Olive LLC and contributors</Copyright>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
-    <RepositoryUrl>https://github.com/dbnalliance/dbnalliance-validator</RepositoryUrl>
+    <RepositoryUrl>https://github.com/optimus-riz/dbnalliance-validator</RepositoryUrl>
   </PropertyGroup>
 </Project>

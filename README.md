@@ -27,7 +27,7 @@ it yourself.
 ## Try it
 
 ```bash
-git clone https://github.com/dbnalliance/dbnalliance-validator.git && cd dbnalliance-validator
+git clone https://github.com/optimus-riz/dbnalliance-validator.git && cd dbnalliance-validator
 dotnet run --project src/DBNAlliance.Validation.Api      # http://localhost:5090
 ```
 
