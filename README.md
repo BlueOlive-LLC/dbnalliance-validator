@@ -31,7 +31,7 @@ git clone https://github.com/dbnalliance/dbnalliance-validator.git && cd dbnalli
 dotnet run --project src/DBNAlliance.Validation.Api      # http://localhost:5090
 ```
 
-Open <http://localhost:5090> to upload a file, or <http://localhost:5090/scalar> for the API reference.
+Open <http://localhost:5090> to upload a file, or <http://localhost:5090/docs> for the API reference.
 
 ![Upload page validating an XHE envelope and its invoice payload](docs/upload-page.png)
 
@@ -51,7 +51,7 @@ docker run --rm -p 8080:8080 dbnalliance/validator     # http://localhost:8080
 | `GET` | `/api/v1/profiles/{id}` | A document type and every rule it applies |
 | `GET` | `/api/v1/about` | Version, exact rules commit, XSD status |
 | `GET` | `/health/live`, `/health/ready` | Liveness and readiness |
-| `GET` | `/openapi/v1.json`, `/scalar` | OpenAPI 3.1 document and Scalar reference |
+| `GET` | `/openapi/v1.json`, `/docs` | OpenAPI document and the API reference page (Scalar); `/scalar` redirects to `/docs` |
 
 Send the XML as the body, or as a multipart upload in a field named `file`:
 
@@ -223,7 +223,7 @@ dotnet run --project tests/DBNAlliance.Validation.Tests -c Release     # 64 chec
 
 The API uses three NuGet packages, `Swashbuckle.AspNetCore.Swagger`, `Swashbuckle.AspNetCore.SwaggerGen`
 (the OpenAPI document; ASP.NET Core 8 has no built-in generator) and `Scalar.AspNetCore` 2.x (the last line
-that supports .NET 8), for `/openapi` and `/scalar`. Where NuGet is unreachable, build with
+that supports .NET 8), for `/openapi` and `/docs`. Where NuGet is unreachable, build with
 `-p:EnableApiDocs=false`. Everything else works the same, without those two endpoints.
 
 ```

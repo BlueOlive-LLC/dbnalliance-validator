@@ -36,7 +36,7 @@ jobs:
           (cd publish && ASPNETCORE_URLS=http://127.0.0.1:5090 dotnet DBNAlliance.Validation.Api.dll &)
           for i in $(seq 1 30); do curl -sf http://127.0.0.1:5090/health/ready && break; sleep 1; done
           curl -sf http://127.0.0.1:5090/openapi/v1.json -o openapi.json
-          curl -sf http://127.0.0.1:5090/scalar -o /dev/null
+          curl -sf http://127.0.0.1:5090/docs/ -o /dev/null
           result=$(curl -sf -H "Content-Type: application/xml" \
             --data-binary @tests/DBNAlliance.Validation.Tests/TestData/DBNA000005UBLInvoice.xml \
             -D - -o /dev/null http://127.0.0.1:5090/api/v1/validate | grep -i "x-dbna-validation" | tr -d '\r')

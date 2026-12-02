@@ -139,9 +139,12 @@ app.MapHealthChecks("/health/ready", new HealthCheckOptions { Predicate = check 
 
 #if API_DOCS
 app.UseSwagger(swagger => swagger.RouteTemplate = "openapi/{documentName}.json"); // /openapi/v1.json
-app.MapScalarApiReference(scalar => scalar
+app.MapScalarApiReference("/docs", scalar => scalar
     .WithTitle("DBNAlliance Document Validator")
     .WithOpenApiRoutePattern("/openapi/{documentName}.json"));
+// The API reference used to be at /scalar: keep old links working.
+app.MapGet("/scalar/{**rest}", (string? rest) => Results.Redirect($"/docs/{rest}", permanent: true))
+    .ExcludeFromDescription();
 #endif
 
 app.Run();
