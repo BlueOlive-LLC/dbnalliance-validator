@@ -15,7 +15,7 @@ jobs:
   build-and-test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-dotnet@v4
         with:
@@ -53,7 +53,7 @@ jobs:
     # Warns (does not fail) when DBNAlliance has published rules newer than the embedded copy.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Compare embedded rules with published-documents
         run: |
           pinned=$(python3 -c "import json;print(json.load(open('src/DBNAlliance.Validation/Rules/SOURCE.json'))['commit'])")
