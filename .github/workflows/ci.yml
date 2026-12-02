@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           # .NET 8 runtime for the app and tests; the .NET 10 SDK only to read the .slnx solution file.
           dotnet-version: |
