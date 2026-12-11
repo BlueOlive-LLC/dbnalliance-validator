@@ -14,7 +14,10 @@ internal static class SecurityHeaders
         if (path == "/" || path.EndsWith(".html", StringComparison.OrdinalIgnoreCase))
         {
             headers.ContentSecurityPolicy =
-                "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'";
+                "default-src 'self'; script-src 'self'; style-src 'self'; " +
+                // The Optimus theme loads its logo, favicon and fonts from the main website.
+                "img-src 'self' data: https://optimusways.com; font-src 'self' https://optimusways.com; " +
+                "connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'";
         }
 
         return next();

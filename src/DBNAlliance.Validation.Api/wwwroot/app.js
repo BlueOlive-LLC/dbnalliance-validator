@@ -21,10 +21,6 @@
     .then((profiles) => profiles.forEach((p) => profileSelect.append(el("option", { value: p.id }, p.name))))
     .catch(() => { /* detection still works without the list */ });
 
-  fetch("/api/v1/about")
-    .then((r) => r.ok ? r.json() : null)
-    .then((about) => { if (about) $("commit").textContent = `(commit ${about.rulesSource.commit.slice(0, 7)})`; })
-    .catch(() => {});
 
   const setFile = (file) => { dropText.textContent = file ? `${file.name} (${Math.ceil(file.size / 1024)} KB)` : "Drop an XML file here, or click to choose one"; };
   // One input at a time: choosing a file clears pasted XML, and typing XML clears the file.
@@ -82,9 +78,13 @@
     const verdict = $("verdict");
     verdict.className = `verdict ${report.valid ? "valid" : "invalid"}`;
     verdict.textContent = report.valid ? "Valid" : "Invalid";
-    const s = report.summary;
+    // Totals include the payloads inside an XHE envelope, which carry their own summary.
+    const total = (r) => (r.payloads || []).map(total).reduce(
+      (a, b) => ({ errors: a.errors + b.errors, warnings: a.warnings + b.warnings }),
+      { errors: r.summary.fatal + r.summary.errors, warnings: r.summary.warnings });
+    const s = total(report);
     const note = report.valid && !report.complete ? " Some checks were skipped; see below." : "";
-    verdict.append(el("small", {}, `${s.fatal + s.errors} error(s), ${s.warnings} warning(s) · ${report.durationMs} ms.${note}`));
+    verdict.append(el("small", {}, `${s.errors} error(s), ${s.warnings} warning(s) · ${report.durationMs} ms.${note}`));
 
     const facts = $("facts");
     facts.replaceChildren();

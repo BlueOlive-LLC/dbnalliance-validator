@@ -1,59 +1,170 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DBNAlliance Document Validator</title>
-  <link rel="icon" href="data:,">
+  <meta name="description" content="Validate UBL 2.3 invoices and credit notes, XHE envelopes and ISO 20022 remittance advice against the official DBNAlliance business rules. By Optimus, a Certified DBNAlliance Access Point.">
+  <title>DBNAlliance Document Validator — Optimus by PayLync</title>
+  <link rel="icon" href="https://optimusways.com/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/GT-Super-Display-Light.93aebd50.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/PPNeueMontreal-Regular.ecaf481b.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="app.css">
 </head>
 <body>
-  <header>
-    <h1>DBNAlliance Document Validator</h1>
-    <p>Check a document against the official DBNAlliance rules. Supports UBL 2.3 invoices and credit notes, XHE envelopes (including their payload) and ISO 20022 remittance advice.</p>
+
+  <header class="site-header">
+    <div class="wrap nav-wrap">
+      <a class="site-title" href="/">DBNAlliance Document Validator</a>
+      <nav class="nav-links" aria-label="Validator">
+        <a href="/docs">API reference</a>
+        <a href="/api/v1/profiles">Profiles</a>
+        <a href="https://github.com/dbnalliance/published-documents" rel="noopener">DBNA rules</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-dark btn-sm" href="https://optimusways.com/contact-us">Request a demo</a>
+      </div>
+    </div>
   </header>
 
-  <main>
-    <form id="form">
-      <label class="drop" id="drop" for="file">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="pill"><i></i>Official DBNAlliance business rules</span>
+        <h1>
+          <img class="h1-logo" src="https://optimusways.com/assets/images/dbnalliance-logo.png" alt="DBNAlliance" width="236" height="86">
+          <span class="blue">Document&nbsp;Validator</span>
+        </h1>
+        <p class="lede">Check a document against the official DBNAlliance rules. Supports UBL&nbsp;2.3 invoices and credit notes, XHE envelopes (including their payload) and ISO&nbsp;20022 remittance advice.</p>
+        <ul class="checks-inline" aria-label="Supported formats">
+          <li>UBL 2.3 Invoice &amp; Credit Note</li>
+          <li>XHE 1.0 Envelope</li>
+          <li>ISO 20022 Remittance</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual">
+        <svg class="orbit" viewBox="0 0 420 420" aria-hidden="true">
+          <defs>
+            <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="60%" stop-color="#006AFF" stop-opacity=".22"/><stop offset="100%" stop-color="#006AFF" stop-opacity="0"/></radialGradient>
+            <filter id="coreShadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#006AFF" flood-opacity=".35"/></filter>
+          </defs>
+          <g fill="none" stroke="#006AFF">
+            <circle cx="210" cy="210" r="118" stroke-opacity=".28"/>
+            <circle cx="210" cy="210" r="158" stroke-opacity=".18"/>
+            <circle cx="210" cy="210" r="200" stroke-opacity=".12"/>
+          </g>
+          <circle class="pulse" cx="210" cy="210" r="84" fill="none" stroke="#006AFF" stroke-width="2"/>
+          <g fill="#006AFF"><circle cx="92" cy="210" r="3.5"/><circle cx="328" cy="210" r="3.5"/><circle cx="210" cy="52" r="3.5"/><circle cx="210" cy="368" r="3.5"/></g>
+          <circle cx="210" cy="210" r="100" fill="url(#glow)"/>
+          <circle cx="210" cy="210" r="84" fill="#006AFF" filter="url(#coreShadow)"/>
+          <path d="M182 212l18 18 34-36" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="dbna-badge">
+          <span class="badge-brand">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10c3.7 8.8 8.2 13.3 17 17-8.8 3.7-13.3 8.2-17 17-3.7-8.8-8.2-13.3-17-17 8.8-3.7 13.3-8.2 17-17Z" fill="#006AFF"/><circle cx="12" cy="32" r="3.5" fill="#006AFF"/><circle cx="52" cy="32" r="3.5" fill="#006AFF"/><circle cx="32" cy="6" r="3.5" fill="#006AFF"/><circle cx="32" cy="58" r="3.5" fill="#006AFF"/></svg>
+            <strong>Optimus</strong>
+          </span>
+          <span class="dbna-badge-text">Certified Access Point<b>&amp; Member</b></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap main">
+
+    <form id="form" class="card upload" novalidate>
+      <div class="card-head">
+        <span class="eyebrow">Step 1</span>
+        <h2>Add your document</h2>
+        <p>Upload a file or paste the XML, then pick a document type or let the validator detect it.</p>
+      </div>
+
+      <label id="drop" class="drop">
         <input type="file" id="file" name="file" accept=".xml,application/xml,text/xml">
-        <span id="drop-text">Drop an XML file here, or click to choose one</span>
+        <span class="drop-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 14.5V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </span>
+        <span id="drop-text" class="drop-text">Drop an XML file here, or click to choose one</span>
+        <span class="drop-hint">One XML document at a time</span>
       </label>
 
-      <details>
+      <details class="paste">
         <summary>Or paste XML</summary>
-        <textarea id="xml" rows="10" spellcheck="false" placeholder="&lt;Invoice xmlns=&quot;urn:oasis:names:specification:ubl:schema:xsd:Invoice-2&quot; ..."></textarea>
+        <textarea id="xml" rows="12" spellcheck="false" autocomplete="off" aria-label="XML document" placeholder="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;&#10;&lt;Invoice xmlns=&quot;urn:oasis:names:specification:ubl:schema:xsd:Invoice-2&quot; …&gt;"></textarea>
       </details>
 
-      <div class="row">
-        <label for="profile">Document type</label>
-        <select id="profile">
-          <option value="">Detect automatically</option>
-        </select>
-        <button type="submit" id="submit">Validate</button>
+      <div class="controls">
+        <label class="field" for="profile">
+          <span class="field-label">Document type</span>
+          <span class="select-wrap">
+            <select id="profile">
+              <option value="">Detect automatically</option>
+            </select>
+          </span>
+        </label>
+        <button id="submit" type="submit" class="btn btn-primary btn-validate">
+          <span class="btn-label">Validate</span>
+        </button>
       </div>
     </form>
 
-    <section id="result" hidden>
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <section id="result" class="card result" aria-live="polite" hidden>
+      <div class="result-head">
+        <div>
+          <span class="eyebrow">Step 2</span>
+          <h2>Validation report</h2>
+        </div>
+        <a id="download" class="btn btn-ghost btn-sm" href="#">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Download JSON
+        </a>
+      </div>
+
       <div id="verdict" class="verdict"></div>
+
       <dl id="facts" class="facts"></dl>
-      <h2>Checks</h2>
+
+      <h3 class="section-title">Checks</h3>
       <ul id="checks" class="checks"></ul>
-      <h2 id="findings-title">Findings</h2>
-      <table id="findings">
-        <thead><tr><th>Severity</th><th>Message</th><th>Where</th><th>Rule</th></tr></thead>
-        <tbody></tbody>
-      </table>
+
+      <h3 id="findings-title" class="section-title">Findings</h3>
+      <div class="table-wrap">
+        <table id="findings" class="findings">
+          <thead>
+            <tr><th>Severity</th><th>Message</th><th>Where</th><th>Rule</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
       <div id="payloads"></div>
-      <p class="links"><a id="download" href="#">Download JSON report</a></p>
     </section>
 
-    <p id="error" class="error" hidden></p>
   </main>
 
-  <footer>
-    <p>Rules: <a href="https://github.com/dbnalliance/published-documents">DBNAlliance published documents</a> <span id="commit"></span>
-      · <a href="/docs">API reference</a> · <a href="/api/v1/profiles">Supported profiles</a></p>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <a class="brand footer-brand" href="https://optimusways.com/">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 10c3.7 8.8 8.2 13.3 17 17-8.8 3.7-13.3 8.2-17 17-3.7-8.8-8.2-13.3-17-17 8.8-3.7 13.3-8.2 17-17Z" fill="#006AFF"/></svg></span>
+        <strong>Optimus</strong>
+      </a>
+      <p class="links">
+        Rules: <a href="https://github.com/dbnalliance/published-documents" rel="noopener">DBNAlliance published documents</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="/docs">API reference</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="/api/v1/profiles">Supported profiles</a>
+      </p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://optimusways.com/blog">Blog</a>
+        <a href="https://optimusways.com/privacy-policy">Privacy Policy</a>
+        <a href="https://optimusways.com/terms-of-use">Terms of Use</a>
+        <a href="https://optimusways.com/contact-us">Contact Us</a>
+      </nav>
+      <p class="legal">© 2026 Optimus. All rights reserved. | Powered by Blue Olive LLC</p>
+    </div>
   </footer>
 
   <script src="app.js"></script>
